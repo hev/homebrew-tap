@@ -2,8 +2,8 @@
 class Kit < Formula
   desc "Compatibility package for hev"
   homepage "https://hevkit.com"
-  url "https://github.com/hev/kit/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "929f9367ab029d1001ad4b36f3a8d1ce4bcc6ad12aed4c4ca313c5739fa97f2b"
+  url "https://github.com/hev/kit/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "97ceef3e11de51950584c0d3e6e5bc3c09fcfad4d91272ae2cf260b53c584498"
   license "Apache-2.0"
 
   depends_on "hev/tap/hev"
