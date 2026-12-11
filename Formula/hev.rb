@@ -6,21 +6,21 @@ class Hev < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/hev/kit/releases/download/v0.7.0/kit_0.7.0_darwin_arm64.tar.gz"
-      sha256 "feb9d771d555378e25ab9f75eac43b9d6574c50955a86d4676cb7b156fc013cd"
+      url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_darwin_arm64.tar.gz"
+      sha256 "c78f86cdee5ccc24bf76af965220443943edf6d032f573a06fb61756068273b3"
     else
-      url "https://github.com/hev/kit/releases/download/v0.7.0/kit_0.7.0_darwin_amd64.tar.gz"
-      sha256 "6cb1361739626a3f50dbebd1b326ff1e4de2ed74278b1f502a4ebc2e87071616"
+      url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_darwin_amd64.tar.gz"
+      sha256 "ad2cd8328aced3f99b86b5df6df99588a3b9d4bd1e5410e80ae30cff69169831"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/hev/kit/releases/download/v0.7.0/kit_0.7.0_linux_arm64.tar.gz"
-      sha256 "bc29e8b5f2f0d8c790d6f358207ea4bcb0217819307bb0e20113c295f96f4aa0"
+      url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_linux_arm64.tar.gz"
+      sha256 "fd60d5d2a1746ebb93bd7191731744bc1c1c61cb3b1395bc63817ede5acba3a2"
     else
-      url "https://github.com/hev/kit/releases/download/v0.7.0/kit_0.7.0_linux_amd64.tar.gz"
-      sha256 "30e66702278df574208a33cfd8f5fb08ec98a63ab44f6b83ad651d2a33dd623f"
+      url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_linux_amd64.tar.gz"
+      sha256 "06657c0a44d5f52cb10e3053a9861353893dd330e6f0f6a4e90765d7fa31ab25"
     end
   end
 
