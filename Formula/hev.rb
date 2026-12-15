@@ -5,6 +5,10 @@ class Hev < Formula
   license "Apache-2.0"
 
   on_macos do
+    on_arm do
+      depends_on "hev/tap/vouch"
+    end
+
     if Hardware::CPU.arm?
       url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_darwin_arm64.tar.gz"
       sha256 "c78f86cdee5ccc24bf76af965220443943edf6d032f573a06fb61756068273b3"
