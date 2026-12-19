@@ -10,23 +10,25 @@ class Hev < Formula
     end
 
     if Hardware::CPU.arm?
-      url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_darwin_arm64.tar.gz"
-      sha256 "c78f86cdee5ccc24bf76af965220443943edf6d032f573a06fb61756068273b3"
+      url "https://github.com/hev/kit/releases/download/v0.9.0/kit_0.9.0_darwin_arm64.tar.gz"
+      sha256 "c30f97a2a6adcdd5ba44eef2cbac9ea80812229410a1e54a8e14ce1761ec7bd8"
     else
-      url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_darwin_amd64.tar.gz"
-      sha256 "ad2cd8328aced3f99b86b5df6df99588a3b9d4bd1e5410e80ae30cff69169831"
+      url "https://github.com/hev/kit/releases/download/v0.9.0/kit_0.9.0_darwin_amd64.tar.gz"
+      sha256 "2d35881742fbcef0cd039967ed7685a992ead2ffffdb271aa511ed0b7b94801d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_linux_arm64.tar.gz"
-      sha256 "fd60d5d2a1746ebb93bd7191731744bc1c1c61cb3b1395bc63817ede5acba3a2"
+      url "https://github.com/hev/kit/releases/download/v0.9.0/kit_0.9.0_linux_arm64.tar.gz"
+      sha256 "5f8208cc055bd3ac2d0dd5be05d6108a3cdef6d68e68f9b9ba76ebd72d21e054"
     else
-      url "https://github.com/hev/kit/releases/download/v0.8.0/kit_0.8.0_linux_amd64.tar.gz"
-      sha256 "06657c0a44d5f52cb10e3053a9861353893dd330e6f0f6a4e90765d7fa31ab25"
+      url "https://github.com/hev/kit/releases/download/v0.9.0/kit_0.9.0_linux_amd64.tar.gz"
+      sha256 "f7b3b3e467247268278b5e54f0ef09630282d85b42f953c469655501fd6a07a4"
     end
   end
+
+  depends_on "hev/tap/hev-pick"
 
   def install
     bin.install "hev"
@@ -34,7 +36,8 @@ class Hev < Formula
 
   def caveats
     <<~EOS
-      Run `hev up` next to start the capture daemon. With no API key, traces are
+      Run `hev ask` for the offline task guide and `hev ask tree` to list topics.
+      Run `hev up` to start the capture daemon. With no API key, traces are
       kept in files on this machine and nothing runs in Docker; `hev serve`
       shows the dashboard. Secrets are scrubbed before transcripts are archived.
       On headless Linux hosts, run `loginctl enable-linger` for your user
@@ -45,6 +48,7 @@ class Hev < Formula
   end
 
   test do
+    assert_match "hev ask tree", shell_output("#{bin}/hev ask")
     assert_equal version.to_s, shell_output("#{bin}/hev --version").strip
   end
 end
