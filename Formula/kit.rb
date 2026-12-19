@@ -2,8 +2,8 @@
 class Kit < Formula
   desc "Compatibility package for hev"
   homepage "https://hevkit.com"
-  url "https://github.com/hev/kit/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "97ceef3e11de51950584c0d3e6e5bc3c09fcfad4d91272ae2cf260b53c584498"
+  url "https://github.com/hev/kit/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "4f21ac4bac7b344c734fd168aabeead4471e5b993767dcb76c409090c030ea4c"
   license "Apache-2.0"
 
   depends_on "hev/tap/hev"
@@ -15,6 +15,8 @@ class Kit < Formula
   test do
     # Use Formula[] for compatibility with older Homebrew releases.
     hev = Formula["hev/tap/hev"]
+    picker = Formula["hev/tap/hev-pick"]
+    assert_match "hev-pick", shell_output("#{picker.opt_bin}/hev-pick --version")
     assert_equal version.to_s, hev.version.to_s
     assert_equal version.to_s, shell_output("#{hev.opt_bin}/hev --version").strip
   end
